@@ -1,0 +1,235 @@
+{
+"numero": 2,
+"nome": "1.1",
+"data": "2026-12-27",
+"nativo": 2,
+"ref": "3281d0bf34dc54ebc9c585f81d9982b7dd77cba8",
+"novidades": [
+"Cada receita agora tem medidas, temperos, passo a passo com tempo, dica, trocas e como guardar",
+"Na aba Compras, quanto cozinhar de arroz, feijão e outras bases para a semana inteira",
+"Cardápio mais variado: a proteína principal não se repete no mesmo dia",
+"O aplicativo se atualiza sozinho. Veja em Perfil, Atualizações"
+],
+"arquivos": {
+"ARCHIVO-OFL.txt": {
+"h": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+"t": 4388
+},
+"aparelho.js": {
+"h": "e16c16a3aa7b24ec595cc818d9a683886e873638bff2984732fcc0f6eefc56b8",
+"t": 11149
+},
+"archivo.woff2": {
+"h": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82",
+"t": 102884
+},
+"corpo.js": {
+"h": "59ff7d2c6ace51808bfb41941ccc7e228d73f6392d76e829211968b86e5c64b4",
+"t": 11481
+},
+"cozinha.js": {
+"h": "957316c18b11f665b42ffac875b13d47e395a15147547a3a845940fa1f0b9bfa",
+"t": 9170
+},
+"dados.js": {
+"h": "ae481de526db3ea1d7fb0f4a963a97b3a2c39311b78c002514070e3eb7bc45f5",
+"t": 30606
+},
+"extras.js": {
+"h": "f25824e70c6abedf3f1af70583c688ecd7b9d14fcdcdc1ceb13cd001e7cfc97e",
+"t": 29586
+},
+"index.html": {
+"h": "eac634e2cc856db41e95537e9a6da6c554cb1469405040df41081849469ebcb9",
+"t": 15550
+},
+"logica.js": {
+"h": "0d4968acf352c201cf4aec52d5df53c19eb89863de6087e1130911f3cfe0f0bd",
+"t": 15823
+},
+"receitas.js": {
+"h": "7be055a506fba6f4faa771b265f7a04ec33aed8dd97e76fdaf11cc20bffe4fea",
+"t": 45991
+},
+"tabela.js": {
+"h": "9b86a03537ffb77e68fde45e6ede642735c83fa447330627ae5221ff4e10517f",
+"t": 19789
+},
+"tela.js": {
+"h": "f9d6835812bf205cf87616dc19a5999cb2a435673e08b45b019e1b46835f1574",
+"t": 69660
+},
+"treino.js": {
+"h": "001c8ea370f8ad0f8017017d3ad1ba89980eb4c57785ccb066ba487903113206",
+"t": 11271
+},
+"v/abdominal.mp4": {
+"h": "2ee7d75107cbc958714d244d3ef0bc403847bf00f311f1460d3a48bba653e40f",
+"t": 747120
+},
+"v/afundo.mp4": {
+"h": "2438bcee38141d43d08e14887f9b60c25fa03c9c49619002ed4ae9b2488bcd04",
+"t": 982472
+},
+"v/agachamento.mp4": {
+"h": "a30c9b63210b6cbdaed974c4192ea60d59b122b79f23dcfc5a09c3d2a615f80a",
+"t": 971553
+},
+"v/anjoParede.mp4": {
+"h": "fc691ee2edb91a01754368a695a3db0460e7a9d97a2339881739c52080ec4e5c",
+"t": 706711
+},
+"v/anjoReverso.mp4": {
+"h": "2200dbd18d9481f646df2f2f7367e4f5a40480a54044e5c14556d1153380afca",
+"t": 944834
+},
+"v/bulgaro.mp4": {
+"h": "f85d40c3559d94b5070bb13db516f4c9eb3e25de56f58d8fcb5454fb19dd75f5",
+"t": 1082003
+},
+"v/burpee.mp4": {
+"h": "bd720ccabe0113b01e77d11207c75b5679e2373bfa54e0888012599baaef078c",
+"t": 958717
+},
+"v/cadeira.mp4": {
+"h": "0d2a775408fb88aef950bbe83aafdf92697bef38d0afe8ad6ed33e216af2a131",
+"t": 954311
+},
+"v/circulos.mp4": {
+"h": "c4277b3ca8df6168b3b119196eb5b6576a70864471eb4c5b56a88337410e3f7c",
+"t": 768295
+},
+"v/crianca.mp4": {
+"h": "4a01ac001069f443575fb2cd2c9e27460f5e05286282941e3f8a077e87b3a6b3",
+"t": 628990
+},
+"v/deadbug.mp4": {
+"h": "4f5439fc1f477eb130d6233225f17cb8ab54bf6ff9c88dcc94840f42fe214406",
+"t": 945637
+},
+"v/declinada.mp4": {
+"h": "ac91580c27408e3bfdba28eaeccde380967e8e8df777c4d41210846f8139abd0",
+"t": 783644
+},
+"v/escalador.mp4": {
+"h": "f96df46e99041bc19a0310813f7c6c7da9cf2d1bcfc66ba54f28dcb26a17a681",
+"t": 1186944
+},
+"v/flexao.mp4": {
+"h": "b0d3924c929188597ee2df6921d603eaf1b9407abd4b69acbfff4d032f347219",
+"t": 944296
+},
+"v/flexor.mp4": {
+"h": "0465c705ac19c5249cb59f4d449f466e595a9e6291b3b1024805cdc5521f1c79",
+"t": 699979
+},
+"v/gato.mp4": {
+"h": "40e4ef819b01c235fd79f1cc390ba4326321a480f754cbefd4e5623c8de4b12c",
+"t": 702596
+},
+"v/hollow.mp4": {
+"h": "c1c240f6467c8dc610bbb35e94cded2e68921d02c319e2b62742d4f2a165ac89",
+"t": 615516
+},
+"v/inclinada.mp4": {
+"h": "15d674ea3885e50077f5a9b5fecb7070f169a836cf06d943d7eeb4221593beca",
+"t": 1003336
+},
+"v/joelhos.mp4": {
+"h": "787079e0b9c3a57ab6fe420714e1d9915508badabe5684bc146b870328895aa2",
+"t": 931644
+},
+"v/lateral.mp4": {
+"h": "2e2913e4088819085a183a623221a378a3eef8dc05ddb2c754bdde47b58562fb",
+"t": 730716
+},
+"v/marcha.mp4": {
+"h": "7636d5b6d0bb2dcb707947ed31bdfa1b2c889c63a021aef038e099227811bd1d",
+"t": 963990
+},
+"v/mochila.mp4": {
+"h": "03bee9224cc6b18b6bcc9b94370e90dd050e606839e997dafeea42c2d3d51e9e",
+"t": 802516
+},
+"v/negativa.mp4": {
+"h": "b578702b59696be4a9a4d8f545331aafe9d2009a2241eda270cc26a7b8611c6d",
+"t": 765201
+},
+"v/panturrilha.mp4": {
+"h": "0e25f92adb1b864481480f72472e4576edc003c6d591e92f5fd4eeba803e854d",
+"t": 719406
+},
+"v/paralelas.mp4": {
+"h": "fdbb06a1142eb92c874544b57a9176ed8f720ead98468409ee9ee80e508f0f06",
+"t": 918466
+},
+"v/parede.mp4": {
+"h": "d8e0649f47a0be60e1fea3359c735c56b5232f97d93bcce8c95691586505a9f4",
+"t": 886131
+},
+"v/pausa.mp4": {
+"h": "ab50ceecd9793415036dee09d0de9dcbbc90f177f77c7c30d0b3935a5a1b5c73",
+"t": 909569
+},
+"v/pike.mp4": {
+"h": "81e12da489e61033ab78eb65725db0afec7b5b49fc52b88d0d7a809523680870",
+"t": 757279
+},
+"v/polSem.mp4": {
+"h": "a40cfb2f0b261ac87ca791fc0dac348bc3b367fe8d14a83de642e89a267c5582",
+"t": 1152507
+},
+"v/polichinelo.mp4": {
+"h": "d7fac5d3ac6d7dd27edc1b02d91c39a46f39464270f8e94f607f25b3158e59ef",
+"t": 1095671
+},
+"v/ponte.mp4": {
+"h": "cf6a2f75cfedda7be567c9f6594c48539426f8e0937f8a70dfa454f9465ad9cf",
+"t": 837969
+},
+"v/ponteUni.mp4": {
+"h": "94c9f78a942abfe6ed8136a6a891b6f427379eeed4ce7ff2eab4b49ac5950beb",
+"t": 828395
+},
+"v/posterior.mp4": {
+"h": "d838fc3f90353dca029a6582920a660c8dac3eb8b75a1f72fd8d06b1667c5494",
+"t": 788506
+},
+"v/prancha.mp4": {
+"h": "e688867e321588815a4e85d6e3df60751d7586ccbfd8e02077356b7bee040627",
+"t": 606073
+},
+"v/pranchaJ.mp4": {
+"h": "cbdcad0a2f1867c98d926ca6794b08e07e00b26fead8eb61b2b2b1deda980bb4",
+"t": 669375
+},
+"v/pronada.mp4": {
+"h": "9eb07fa4a63b8d18a9c538feb058219bc2ad805b14f9a6d6dca41751655cebe1",
+"t": 829043
+},
+"v/salto.mp4": {
+"h": "e79a980a8e4cb64524c6a394d595f4d0b361ebaa8a3099a23cc9cd6679e7168c",
+"t": 1054966
+},
+"v/superman.mp4": {
+"h": "ce6e5c50e3cd7c68df1bf35441b8f9987c4ca468834ef3fd3abe3ff290ec19da",
+"t": 887827
+},
+"v/supinada.mp4": {
+"h": "bd85321cfd6a61bf45ac0bb1c2d1de01cb75bf0f714879305028e872828938e3",
+"t": 823779
+},
+"v/suspensao.mp4": {
+"h": "c3e29eca125828ac7db80110d89fc36a97e353c85b6d281540f20b7ccac7d0da",
+"t": 602623
+},
+"v/toque.mp4": {
+"h": "5d7be31eff65307f24709c0e1d1c46a0760687491b9c1069be18fa705fc9be76",
+"t": 751650
+},
+"v/tricepsBanco.mp4": {
+"h": "0e7b519511b74eae9a55692b8c518b053600454e410f7409447074816ab62f64",
+"t": 909927
+}
+}
+}
