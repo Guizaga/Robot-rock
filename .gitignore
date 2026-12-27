@@ -1,0 +1,9 @@
+*.jks
+*.keystore
+*.p12
+*senha*
+*.apk
+*.idsig
+__pycache__/
+node_modules/
+.DS_Store
