@@ -1,12 +1,13 @@
 {
-"numero": 4,
-"nome": "1.3",
+"numero": 5,
+"nome": "1.4",
 "data": "2027-01-01",
 "nativo": 2,
-"ref": "87e4252c960838064864303d2008a098c8b5e771",
+"ref": "ce42da4e2dce1df6a01c2ce10019ead3995a5654",
 "novidades": [
 "Academia liberada em todos os dias: nos que já passaram e também no dia em que a calistenia já foi feita",
-"Dá para registrar um treino de academia de um dia anterior em Treinos, Já fiz"
+"Dá para registrar um treino de academia de um dia anterior em Treinos, Já fiz",
+"No calendário, ficou mais fácil ler o dia com um dos dois treinos feito"
 ],
 "arquivos": {
 "ARCHIVO-OFL.txt": {
@@ -42,8 +43,8 @@
 "t": 29586
 },
 "index.html": {
-"h": "7bcf21d5a8abf128b2090a103478da9b25f7299d5c5aae735dd22d144358f1d0",
-"t": 18138
+"h": "6ac7ddecc828817c00413eb4e576ccb9c3d89b993c57d2187dc1bc07b07f716c",
+"t": 18050
 },
 "logica.js": {
 "h": "0d4968acf352c201cf4aec52d5df53c19eb89863de6087e1130911f3cfe0f0bd",
