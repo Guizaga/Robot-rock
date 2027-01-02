@@ -1,35 +1,39 @@
 {
-"numero": 2,
-"nome": "1.1",
-"data": "2026-12-27",
+"numero": 3,
+"nome": "1.2",
+"data": "2027-01-01",
 "nativo": 2,
-"ref": "3281d0bf34dc54ebc9c585f81d9982b7dd77cba8",
+"ref": "827bacba7ef7f65e90ebf22f02238de518e7aacd",
 "novidades": [
-"Cada receita agora tem medidas, temperos, passo a passo com tempo, dica, trocas e como guardar",
-"Na aba Compras, quanto cozinhar de arroz, feijão e outras bases para a semana inteira",
-"Cardápio mais variado: a proteína principal não se repete no mesmo dia",
-"O aplicativo se atualiza sozinho. Veja em Perfil, Atualizações"
+"Treinos de academia: 36 exercícios com aparelhos, polias, halteres e barra, cada um com vídeo. Em cada dia, escolha calistenia, academia ou os dois",
+"Cargas sugeridas, anotadas por série e com a evolução de cada exercício",
+"Botão de play e pausa nas séries com tempo, que agora esperam você começar",
+"Quiz no descanso entre as séries. Dá para desligar em Perfil, Durante o treino"
 ],
 "arquivos": {
 "ARCHIVO-OFL.txt": {
 "h": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
 "t": 4388
 },
+"academia.js": {
+"h": "86050f25ec9074f071b5dbdb4cbcf4285d6c6660db484c078298e2806905d5ed",
+"t": 39138
+},
 "aparelho.js": {
-"h": "e16c16a3aa7b24ec595cc818d9a683886e873638bff2984732fcc0f6eefc56b8",
-"t": 11149
+"h": "b4c7e1c8a78b625524ac9e027c9811534b46aa4e2cb95793a85162d47f55e2a0",
+"t": 11155
 },
 "archivo.woff2": {
 "h": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82",
 "t": 102884
 },
 "corpo.js": {
-"h": "59ff7d2c6ace51808bfb41941ccc7e228d73f6392d76e829211968b86e5c64b4",
-"t": 11481
+"h": "bf8fef70dca0e736bde5b8916d104e98ca8db64c47d6fa21e454e81588bd1180",
+"t": 12127
 },
 "cozinha.js": {
-"h": "957316c18b11f665b42ffac875b13d47e395a15147547a3a845940fa1f0b9bfa",
-"t": 9170
+"h": "3fa5871398ff6424f365959e75dd080484d1ffdc495bb8f820b7ff43ac6a0215",
+"t": 9178
 },
 "dados.js": {
 "h": "ae481de526db3ea1d7fb0f4a963a97b3a2c39311b78c002514070e3eb7bc45f5",
@@ -40,12 +44,16 @@
 "t": 29586
 },
 "index.html": {
-"h": "eac634e2cc856db41e95537e9a6da6c554cb1469405040df41081849469ebcb9",
-"t": 15550
+"h": "7bcf21d5a8abf128b2090a103478da9b25f7299d5c5aae735dd22d144358f1d0",
+"t": 18138
 },
 "logica.js": {
 "h": "0d4968acf352c201cf4aec52d5df53c19eb89863de6087e1130911f3cfe0f0bd",
 "t": 15823
+},
+"quiz.js": {
+"h": "b345b1142b7e189abf2d4dce85a7dcb08a25a16945706afe877f98014ece2b57",
+"t": 18954
 },
 "receitas.js": {
 "h": "7be055a506fba6f4faa771b265f7a04ec33aed8dd97e76fdaf11cc20bffe4fea",
@@ -56,20 +64,32 @@
 "t": 19789
 },
 "tela.js": {
-"h": "f9d6835812bf205cf87616dc19a5999cb2a435673e08b45b019e1b46835f1574",
-"t": 69660
+"h": "1c6514e799664341ea7dfd695f13eaf82a2fdcbb8d5b2d0160ac94f77ad12e84",
+"t": 83752
 },
 "treino.js": {
-"h": "001c8ea370f8ad0f8017017d3ad1ba89980eb4c57785ccb066ba487903113206",
-"t": 11271
+"h": "235d048289fa9517a1c125b850952bfaf340491f174c0d2a881790078a0dfda5",
+"t": 21039
+},
+"v/abdPolia.mp4": {
+"h": "b28164fd4430aae85367f2e7accd82e71bd0764d70a0ff81338900eb59856552",
+"t": 709340
 },
 "v/abdominal.mp4": {
 "h": "2ee7d75107cbc958714d244d3ef0bc403847bf00f311f1460d3a48bba653e40f",
 "t": 747120
 },
+"v/abdutora.mp4": {
+"h": "abb44c921bfb315f2bca36b3c3b965ec17c9cedbed4f93cbf691a827d483aa59",
+"t": 701798
+},
 "v/afundo.mp4": {
 "h": "2438bcee38141d43d08e14887f9b60c25fa03c9c49619002ed4ae9b2488bcd04",
 "t": 982472
+},
+"v/agBarra.mp4": {
+"h": "f867cb235e33106ce60d4aada9aaaa82bc1859bb831690060db5899e0f5fc5dc",
+"t": 826268
 },
 "v/agachamento.mp4": {
 "h": "a30c9b63210b6cbdaed974c4192ea60d59b122b79f23dcfc5a09c3d2a615f80a",
@@ -82,6 +102,10 @@
 "v/anjoReverso.mp4": {
 "h": "2200dbd18d9481f646df2f2f7367e4f5a40480a54044e5c14556d1153380afca",
 "t": 944834
+},
+"v/bike.mp4": {
+"h": "2b24acbbbd53b7b120d27ebb1fb886c71ed0a2a27f0bb3bfb984a92636639f2f",
+"t": 933922
 },
 "v/bulgaro.mp4": {
 "h": "f85d40c3559d94b5070bb13db516f4c9eb3e25de56f58d8fcb5454fb19dd75f5",
@@ -111,9 +135,41 @@
 "h": "ac91580c27408e3bfdba28eaeccde380967e8e8df777c4d41210846f8139abd0",
 "t": 783644
 },
+"v/desHalt.mp4": {
+"h": "d08af51f7a63e76a881645c04dd66d91db67f173b0015dc1b510ecec9172feb0",
+"t": 670824
+},
+"v/desMaq.mp4": {
+"h": "83a0f5c0163dc589ac9fe3ba9dcbbc162b10fd30bb69660e41d56f9483f087c9",
+"t": 699711
+},
+"v/elevLat.mp4": {
+"h": "e76655befd0b334e21b39be75bc00867fb91ebd9f725f34958ee2e56b5284dc9",
+"t": 695720
+},
+"v/elevPernas.mp4": {
+"h": "eaf428c2cfe299272dfffae3f4029241aa394eb96b91cc42d1c2cb85bcfb72bc",
+"t": 651237
+},
+"v/eliptico.mp4": {
+"h": "aa661ea4144ddffe1b636545f096ca80a75090d8b4c7e86ac6e87eb93fa44e4c",
+"t": 1255840
+},
 "v/escalador.mp4": {
 "h": "f96df46e99041bc19a0310813f7c6c7da9cf2d1bcfc66ba54f28dcb26a17a681",
 "t": 1186944
+},
+"v/esteira.mp4": {
+"h": "2c2f0ed592d6e0b4129b56bfe70daa222cbf81ec07f16f0bea0de8499ea0b5c6",
+"t": 1133497
+},
+"v/extensora.mp4": {
+"h": "107d93b4cb04d5aa8827efb05ba8cab2f75e59688edb1ef8986dd0ea38a65605",
+"t": 696327
+},
+"v/facePull.mp4": {
+"h": "04987adcf2c5201e292a0c0097aa11b8505cbc1055b093373d0eb1b1cb1847bd",
+"t": 609441
 },
 "v/flexao.mp4": {
 "h": "b0d3924c929188597ee2df6921d603eaf1b9407abd4b69acbfff4d032f347219",
@@ -123,9 +179,25 @@
 "h": "0465c705ac19c5249cb59f4d449f466e595a9e6291b3b1024805cdc5521f1c79",
 "t": 699979
 },
+"v/flexora.mp4": {
+"h": "cc8a3a2dcd73532bcf4333379b1b735fb01a6c32a45d986b7b249c792191030e",
+"t": 700098
+},
+"v/flexoraS.mp4": {
+"h": "e56cb90717d74d4fc709586d5408cbdc6266fb78c1cadf0d111c08836897a4a4",
+"t": 711673
+},
 "v/gato.mp4": {
 "h": "40e4ef819b01c235fd79f1cc390ba4326321a480f754cbefd4e5623c8de4b12c",
 "t": 702596
+},
+"v/goblet.mp4": {
+"h": "2a420a2abb84b76e233aefb32924ece2225eae0745be431a8091f194027292a7",
+"t": 802903
+},
+"v/hipThrust.mp4": {
+"h": "26e5192442b79680855fe1a379f286cc4857e656458159dab5d2bd937cbab557",
+"t": 891135
 },
 "v/hollow.mp4": {
 "h": "c1c240f6467c8dc610bbb35e94cded2e68921d02c319e2b62742d4f2a165ac89",
@@ -143,6 +215,14 @@
 "h": "2e2913e4088819085a183a623221a378a3eef8dc05ddb2c754bdde47b58562fb",
 "t": 730716
 },
+"v/legPress.mp4": {
+"h": "eb5bbf44fccf3b0374e0c6bb2fab05db9fe493683683a27fd0c637fb88ccea88",
+"t": 809301
+},
+"v/lombarBanco.mp4": {
+"h": "bf150c8c0984f112ee27e291bf91b79e8270f9e08de9b4bbfc925789004e4e35",
+"t": 809792
+},
 "v/marcha.mp4": {
 "h": "7636d5b6d0bb2dcb707947ed31bdfa1b2c889c63a021aef038e099227811bd1d",
 "t": 963990
@@ -155,6 +235,14 @@
 "h": "b578702b59696be4a9a4d8f545331aafe9d2009a2241eda270cc26a7b8611c6d",
 "t": 765201
 },
+"v/pantHalt.mp4": {
+"h": "bcbbbb9612b945a06b65fb5e4d8d3fe8ccb17109e0baead2045114a326efc06d",
+"t": 616071
+},
+"v/pantMaq.mp4": {
+"h": "00d75dea71df12d6bf2f156a1ee3a2d3bf8807ae3ee7bbe8ac83c11953845cfb",
+"t": 655087
+},
 "v/panturrilha.mp4": {
 "h": "0e25f92adb1b864481480f72472e4576edc003c6d591e92f5fd4eeba803e854d",
 "t": 719406
@@ -166,6 +254,10 @@
 "v/parede.mp4": {
 "h": "d8e0649f47a0be60e1fea3359c735c56b5232f97d93bcce8c95691586505a9f4",
 "t": 886131
+},
+"v/passada.mp4": {
+"h": "434640b1d815b2c0972f536f21194748405d7c3a201eaa14fc94e0b9f9b67107",
+"t": 819412
 },
 "v/pausa.mp4": {
 "h": "ab50ceecd9793415036dee09d0de9dcbbc90f177f77c7c30d0b3935a5a1b5c73",
@@ -207,9 +299,57 @@
 "h": "9eb07fa4a63b8d18a9c538feb058219bc2ad805b14f9a6d6dca41751655cebe1",
 "t": 829043
 },
+"v/puxada.mp4": {
+"h": "cd580cbbd1cf01c2c2a739cf59f068844c4d7fb720eb08ddd7a24b9c94d31bec",
+"t": 624661
+},
+"v/remBaixa.mp4": {
+"h": "735df1644be528a78f9828d7b1f19f0ef2eb51e0638c1736026939cb10e40453",
+"t": 796735
+},
+"v/remMaq.mp4": {
+"h": "34c6faf7dc53f55e970db80ccb535d04b30bace8ec1ceab54454380d74cdceb0",
+"t": 772478
+},
+"v/remo.mp4": {
+"h": "973e91ba372f4f4eaa2f96e3d9e14d345a734092ef7afa375a3d9fb61c2f9993",
+"t": 934349
+},
+"v/rosca.mp4": {
+"h": "ee15e88d740b796129710a0349cff745852d6a90c1bbccc69d25e9656779d8cb",
+"t": 669311
+},
+"v/roscaHalt.mp4": {
+"h": "d4ad6db788e3d8d79b018fc3b56983892c23ea15f065edcb5efd5ab5838dd029",
+"t": 611219
+},
 "v/salto.mp4": {
 "h": "e79a980a8e4cb64524c6a394d595f4d0b361ebaa8a3099a23cc9cd6679e7168c",
 "t": 1054966
+},
+"v/serrote.mp4": {
+"h": "4858dd711bd4d87723d80b9bbae54028864f16ca5ffa79fdaad3caf3f1cafbcb",
+"t": 754390
+},
+"v/stiff.mp4": {
+"h": "ce605bfe271475f40325f0cf94129f2b544586b03bdef9cac3533a6c5e342a68",
+"t": 808245
+},
+"v/supBarra.mp4": {
+"h": "6cd3ffe52005354d9661607ab26062f2b5c44bbb1c04aa5b3a05f62fa5a91a59",
+"t": 697396
+},
+"v/supHalt.mp4": {
+"h": "31b71f886e6a1e18376ea1f4cad1bcdf0ae908dcc2d290a9c41f53a3a767d321",
+"t": 707683
+},
+"v/supInc.mp4": {
+"h": "2608f6971fb222be0811ee48d059f03ad23bd847fe3893bc29457a4909c0c412",
+"t": 710574
+},
+"v/supMaq.mp4": {
+"h": "ec878359bfaa47a03185e06375b206ddd32c4a93f9615b01e5f02ab993cc1e44",
+"t": 758207
 },
 "v/superman.mp4": {
 "h": "ce6e5c50e3cd7c68df1bf35441b8f9987c4ca468834ef3fd3abe3ff290ec19da",
@@ -227,9 +367,21 @@
 "h": "5d7be31eff65307f24709c0e1d1c46a0760687491b9c1069be18fa705fc9be76",
 "t": 751650
 },
+"v/triFrances.mp4": {
+"h": "8a6dd368ec58fbe7ae94c53ca7ef5752d347b67ee3b05305a7c0d89f7e4119f3",
+"t": 575091
+},
+"v/triPolia.mp4": {
+"h": "992a1200c370ddb3aa1d87d09459118f91997cfe4fdf16121cf8453149e19255",
+"t": 592301
+},
 "v/tricepsBanco.mp4": {
 "h": "0e7b519511b74eae9a55692b8c518b053600454e410f7409447074816ab62f64",
 "t": 909927
+},
+"v/voador.mp4": {
+"h": "38678f66e11594df7655d3fee5ff965d351c1329f76309f53f1b530a42e4f57b",
+"t": 833798
 }
 }
 }
