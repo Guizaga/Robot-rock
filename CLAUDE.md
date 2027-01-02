@@ -28,13 +28,13 @@ Lembretes, compartilhar e salvar outros tipos de arquivo nunca foram provados em
 - `www/aparelho.js` termina chamando `Aparelho.pronto()`. Sem isso, o aplicativo entende que a versão falhou e volta para a anterior.
 - Os `id` de exercícios (`EX`), receitas (`REF`, `RC`), perguntas (`QS`) e itens do quiz (`QZ`) ficam gravados no histórico da pessoa. Pode acrescentar; não renomeie nem reaproveite.
 - Formato dos dados salvos: se mudar, as telas novas precisam continuar lendo o antigo.
-- Dados de cada dia (`d2027-01-31`): `treino` (calistenia), `acad` (academia, com `s: {id: [[kg, repetições, alvo]]}`), `modo` (`cal`, `acad`, `dois` ou `livre`: o que a pessoa escolheu para aquele dia) e `quiz` ([certas, total]). No perfil: `gUso`, `gEq`, `gXp`, `gMin` (academia), `gT` (trocas fixas de exercício), `quiz` e `auto`. O histórico das perguntas fica em `quiz`.
+- Dados de cada dia (`d2027-01-31`): `treino` (calistenia), `acad` (academia, com `s: {id: [[kg, repetições, alvo]]}`), `modo` (`cal`, `acad`, `dois` ou `livre`: o que a pessoa escolheu para aquele dia) e `quiz` ([certas, total]). No perfil: `gUso`, `gEq`, `gXp`, `gMin` (academia), `gT` (trocas fixas de exercício), `lib` (liberação médica para dois treinos no dia), `quiz` e `auto`. O histórico das perguntas fica em `quiz`.
 - O repositório precisa continuar público, com este nome e com a pasta `www/` em `main`. É o endereço gravado no aplicativo.
 - Nunca grave aqui chave, senha ou dado pessoal.
 
 ## Combinados com o dono
 - 100% grátis: nada de plano pago nem serviço que cobre. Anúncio, patrocínio ou cobrança, inclusive no quiz, só se o dono escolher.
-- Academia: em cada dia a pessoa escolhe calistenia, academia ou os dois. Com os dois, o treino de academia é mais curto e completa o de calistenia. Quem marcou condição de saúde faz um treino por dia, sem barra livre.
+- Academia: em cada dia a pessoa escolhe calistenia, academia ou os dois. Com os dois, o treino de academia é mais curto e completa o de calistenia. Nenhuma opção fica travada: a escolha vale também nos dias que já passaram, e com um treino feito a pessoa ainda pode escolher o outro. Quem marcou condição de saúde confirma a liberação médica antes de fazer dois treinos no mesmo dia, e não usa barra livre.
 - Séries com tempo esperam o play; no aquecimento e no alongamento, um play vale para as seguintes.
 - Quiz: uma pergunta por descanso entre séries do mesmo exercício, com três opções, explicação curta e opção de desligar no Perfil.
 - Receitas simples e nutritivas: até 30 minutos com as bases prontas, até 7 ingredientes e 5 passos. Almoço e jantar com pelo menos 20 g de proteína, 5,5 g de fibra e 80 g de verduras; café com 15 g de proteína, 4 g de fibra e uma fruta ou verdura. Marque em `f` (dados.js) e em `tr` (receitas.js) o que contém leite, glúten, ovo, peixe, carne, soja ou castanhas: o cardápio esconde pelo que a pessoa evita.
