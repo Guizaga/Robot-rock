@@ -10,6 +10,9 @@ Aplicativo pessoal do dono deste repositório, em português do Brasil. Um códi
 3. `python3 ferramentas/publica.py --no-ar`. O GitHub leva até 5 minutos para mostrar a versão nova.
 4. Leve a mesma mudança para o artefato: `python3 ferramentas/artefato.py PASTA LINK_DO_ARTEFATO` e publique nele os arquivos que mudaram.
 
+Onde está cada coisa em `www/`: `dados.js` (calistenia, alimentos, receitas), `academia.js` (exercícios com aparelhos, desenho deles, montagem do treino e cargas), `quiz.js` (perguntas do descanso), `receitas.js` e `cozinha.js` (preparo), `logica.js` (contas do plano), `tela.js` (abas e perguntas), `treino.js` (treino guiado), `extras.js` (foto e passos), `corpo.js` (boneco), `aparelho.js` (Android e troca de versão).
+Vídeo de exercício novo: `ferramentas/videos/LEIA.md`. Cada vídeo soma cerca de 0,7 MB à atualização, e acima de 8 MB o aplicativo espera o Wi-Fi ou o toque em **Baixar agora mesmo assim**.
+
 ## Mudar a parte Android (`android/`: permissão, sensor, câmera, ícone, função nova na `Ponte`)
 Precisa de APK novo, instalado por cima.
 - Suba `versionCode` e `versionName` no manifesto. Se as telas passarem a depender de uma função nova da `Ponte`, suba também `Loja.NATIVO`.
@@ -23,11 +26,15 @@ Lembretes, compartilhar e salvar outros tipos de arquivo nunca foram provados em
 
 ## O que não pode quebrar
 - `www/aparelho.js` termina chamando `Aparelho.pronto()`. Sem isso, o aplicativo entende que a versão falhou e volta para a anterior.
-- Os `id` de exercícios (`EX`), receitas (`REF`, `RC`) e perguntas (`QS`) ficam gravados no histórico da pessoa. Pode acrescentar; não renomeie nem reaproveite.
+- Os `id` de exercícios (`EX`), receitas (`REF`, `RC`), perguntas (`QS`) e itens do quiz (`QZ`) ficam gravados no histórico da pessoa. Pode acrescentar; não renomeie nem reaproveite.
 - Formato dos dados salvos: se mudar, as telas novas precisam continuar lendo o antigo.
+- Dados de cada dia (`d2027-01-31`): `treino` (calistenia), `acad` (academia, com `s: {id: [[kg, repetições, alvo]]}`), `modo` (`cal`, `acad`, `dois` ou `livre`: o que a pessoa escolheu para aquele dia) e `quiz` ([certas, total]). No perfil: `gUso`, `gEq`, `gXp`, `gMin` (academia), `gT` (trocas fixas de exercício), `quiz` e `auto`. O histórico das perguntas fica em `quiz`.
 - O repositório precisa continuar público, com este nome e com a pasta `www/` em `main`. É o endereço gravado no aplicativo.
 - Nunca grave aqui chave, senha ou dado pessoal.
 
 ## Combinados com o dono
-- 100% grátis: nada de plano pago nem serviço que cobre.
+- 100% grátis: nada de plano pago nem serviço que cobre. Anúncio, patrocínio ou cobrança, inclusive no quiz, só se o dono escolher.
+- Academia: em cada dia a pessoa escolhe calistenia, academia ou os dois. Com os dois, o treino de academia é mais curto e completa o de calistenia. Quem marcou condição de saúde faz um treino por dia, sem barra livre.
+- Séries com tempo esperam o play; no aquecimento e no alongamento, um play vale para as seguintes.
+- Quiz: uma pergunta por descanso entre séries do mesmo exercício, com três opções, explicação curta e opção de desligar no Perfil.
 - Receitas simples e nutritivas: até 30 minutos com as bases prontas, até 7 ingredientes e 5 passos. Almoço e jantar com pelo menos 20 g de proteína, 5,5 g de fibra e 80 g de verduras; café com 15 g de proteína, 4 g de fibra e uma fruta ou verdura. Marque em `f` (dados.js) e em `tr` (receitas.js) o que contém leite, glúten, ovo, peixe, carne, soja ou castanhas: o cardápio esconde pelo que a pessoa evita.

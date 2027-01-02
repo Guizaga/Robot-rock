@@ -37,7 +37,7 @@ function verReceita(x){ VR=x; const {r,ing}=x,c=RC[r.id],no=proibidos(P()),kc=ve
   <p class="nota">Medidas aproximadas: xícara de 240 ml, colher de sopa cheia e colher de chá de 5 ml. Com balança, use os gramas.</p>
   ${x.slot?`<button class="bt" data-a="comiR">${feito?'Desmarcar como comida':'Comi esta refeição'}</button>`:''}<button class="b2" data-a="fd">Fechar</button>`); aoFechar=()=>{ VR=null; if(!T&&!PD) apagaLuz(); }; }
 /* quanto de cada base a semana pede */
-function usoBases(w){ const m=M(),u={}; for(let k=0;k<7;k++){ const i=w*7+k; cardapio(P(),i,m,dia(mais(P().inicio,i)).troca).forEach(x=>(RC[x.r.id].b||[]).forEach(b=>BASES[b].a.forEach(a=>{ if(a in x.ing){ const o=u[b]=u[b]||{n:0,por:{}}; o.n++; o.por[a]=(o.por[a]||0)+x.ing[a]; } }))); } return u; }
+function usoBases(w){ const u={}; for(let k=0;k<7;k++){ const i=w*7+k; cardapio(P(),i,Mdia(i),dia(mais(P().inicio,i)).troca).forEach(x=>(RC[x.r.id].b||[]).forEach(b=>BASES[b].a.forEach(a=>{ if(a in x.ing){ const o=u[b]=u[b]||{n:0,por:{}}; o.n++; o.por[a]=(o.por[a]||0)+x.ing[a]; } }))); } return u; }
 const semanaV=()=>V.w??Math.floor((V.dd??lim(indice(),0,27))/7);
 const cruBase=(a,g)=>`${nf(Math.ceil(g*(AL[a].cr||1)/10)*10)} g`, NCRU={arroz:'crus',feijao:'crus',preto:'crus',lentilha:'cruas',grao:'crus',mandioca:'já descascada',frango:'crus'};
 function verBase(k){ const b=BASES[k], u=usoBases(semanaV())[k], volta=VR; acende();
@@ -49,13 +49,13 @@ function verBase(k){ const b=BASES[k], u=usoBases(semanaV())[k], volta=VR; acend
   ${volta?'<button class="bt" data-a="voltaR">Voltar para a receita</button>':''}<button class="b2" data-a="fd">Fechar</button>`); aoFechar=()=>{ VR=null; if(!T&&!PD) apagaLuz(); }; }
 const cartaoBases=w=>{ const u=usoBases(w), l=Object.keys(BASES).filter(k=>u[k]); return l.length?`<div class="card"><h3>Cozinhe de uma vez</h3><p class="sub">Com estas bases prontas, as receitas da semana levam no máximo 30 minutos.</p>${l.map(k=>`<button class="ex" data-a="base" data-v="${k}"><span><b>${BASES[k].n}</b><small class="num">${Object.entries(u[k].por).map(([a,g])=>`${cruBase(a,g)} ${NCRU[a]}${Object.keys(u[k].por).length>1?` de ${min1(AL[a].q)}`:''}`).join(' e ')}, para ${u[k].n===1?'1 refeição':u[k].n+' refeições'}</small></span><span class="tx" style="flex:none">Como fazer</span></button>`).join('')}</div>`:''; };
 /* temperos da semana, para a lista de compras */
-function temperosSem(w){ const m=M(),t={}; const poe=o=>{ for(const k in o) if(k!=='azcouve') t[k]=(t[k]||0)+(o[k]||0); }; for(let k=0;k<7;k++){ const i=w*7+k; cardapio(P(),i,m,dia(mais(P().inicio,i)).troca).forEach(x=>poe(RC[x.r.id].tp)); } const u=usoBases(w); if(u.feijao) poe({alho:2,cebola:.5,louro:1}); if(u.desfiado) poe({alho:1,cebola:.5,louro:1});
+function temperosSem(w){ const t={}; const poe=o=>{ for(const k in o) if(k!=='azcouve') t[k]=(t[k]||0)+(o[k]||0); }; for(let k=0;k<7;k++){ const i=w*7+k; cardapio(P(),i,Mdia(i),dia(mais(P().inicio,i)).troca).forEach(x=>poe(RC[x.r.id].tp)); } const u=usoBases(w); if(u.feijao) poe({alho:2,cebola:.5,louro:1}); if(u.desfiado) poe({alho:1,cebola:.5,louro:1});
   return Object.keys(TP).filter(k=>k in t).map(k=>[k,TP[k][0],k==='alho'?(t.alho>10?`${Math.ceil(t.alho/10)} cabeças`:'1 cabeça'):k==='cebola'||k==='limao'?Math.ceil(t[k])+' un.':k==='cheiro'?'1 maço':k==='gengibre'?'1 pedaço':'conferir']); }
 /* todas as receitas que cabem no cardápio da pessoa, já com a porção dela */
 function receitaDe(id){ const p=P(),m=M(),r=REF.find(x=>x.id===id),sl=REFS[p.refeicoes].find(x=>x[1]===r.s)||[0,0,.14],ing=porcao(r,m.kcal*sl[2],m.prot*sl[2],p,0); return {r,ing}; }
 const todasRec=()=>`<details data-id="rec"><summary>Todas as receitas do seu cardápio</summary>${[['c','Café da manhã'],['r','Almoço e jantar'],['l','Lanches']].map(([s,n])=>`<h3 style="margin-top:12px">${n}</h3>${opcoes(P(),s).map(r=>`<button class="ex" data-a="receita" data-r="${r.id}"><span><b>${r.n}</b><small>${tempoR(r)}</small></span></button>`).join('')}`).join('')}</details>`;
 Object.assign(AC,{
- receita(b){ if(b.dataset.r) return verReceita(receitaDe(b.dataset.r)); const d=b.dataset.d,x=cardapio(P(),lim(entre(P().inicio,d),0,27),M(),dia(d).troca).find(y=>y.slot===b.dataset.v); if(x) verReceita({...x,d}); },
+ receita(b){ if(b.dataset.r) return verReceita(receitaDe(b.dataset.r)); const d=b.dataset.d,i=lim(entre(P().inicio,d),0,27),x=cardapio(P(),i,Mdia(i),dia(d).troca).find(y=>y.slot===b.dataset.v); if(x) verReceita({...x,d}); },
  base(b){ verBase(b.dataset.v); }, voltaR(){ const x=VR; if(x) verReceita(x); },
  comiR(){ const x=VR; if(!x) return; marcaRef(x.d,x.slot); fd(); tela(); }
 });

@@ -23,11 +23,12 @@ function junta(a,b,l1,l2,s){ const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.max(1,Math.h
   const c=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-c*c))*s; return [a[0]+dx*c/d-dy*h/d,a[1]+dy*c/d+dx*h/d]; }
 
 const cabeca = q => q.H||soma2(q.S,uni(dif(q.S,q.P)),15.5);
-function mistura(a,b,u){ const r={}; if(a.H||b.H) r.H=entreP(cabeca(a),cabeca(b),u); for(const k of ['S','P','W','A','W2','A2']) if(a[k]||b[k]) r[k]=entreP(a[k]||b[k],b[k]||a[k],u);
-  r.f=entreP(a.f||[10,1],b.f||a.f||[10,1],u); r.f2=a.f2||b.f2?entreP(a.f2||[10,1],b.f2||a.f2||[10,1],u):r.f; r.c=(a.c||0)+((b.c||0)-(a.c||0))*u; return r; }
+function mistura(a,b,u){ if(a._f&&a._f===b._f) return a._f(a._u+(b._u-a._u)*u);      // pose calculada: segue o arco do movimento
+  const r={}; if(a._u!==undefined||b._u!==undefined) r._u=(a._u??b._u)+((b._u??a._u)-(a._u??b._u))*u; if(a.H||b.H) r.H=entreP(cabeca(a),cabeca(b),u); for(const k of ['S','P','W','A','W2','A2']) if(a[k]||b[k]) r[k]=entreP(a[k]||b[k],b[k]||a[k],u);
+  r.f=entreP(a.f||[10,1],b.f||a.f||[10,1],u); r.f2=a.f2||b.f2?entreP(a.f2||[10,1],b.f2||a.f2||[10,1],u):r.f; r.c=(a.c||0)+((b.c||0)-(a.c||0))*u; for(const k of ['E','E2','K','K2']) if(a[k]&&b[k]) r[k]=entreP(a[k],b[k],u); return r; }
 const suave = x => (1-Math.cos(Math.PI*Math.min(1,Math.max(0,x))))/2;
 /* t de 0 a 1 percorre um ciclo completo */
-function poseEm(id,t){ const F=EX[id].F,n=F.length; if(n===2) return mistura(F[0],F[1],(1-Math.cos(t*2*Math.PI))/2);
+function poseEm(id,t){ if(EX[id].pc) return EX[id].pc(t); const F=EX[id].F,n=F.length; if(n===2) return mistura(F[0],F[1],(1-Math.cos(t*2*Math.PI))/2);
   const x=((t%1)+1)%1*n,i=Math.floor(x)%n; return mistura(F[i],F[(i+1)%n],id==='circulos'?x%1:suave(x%1)); }
 
 /* completa a pose com cotovelos, joelhos, cabeça e eixos */
@@ -39,6 +40,7 @@ function articula(e,p){
     const W2=p.W2||p.W,A2=p.A2||p.A; j.W2=W2; j.A2=A2; j.E=junta(j.S1,p.W,20,20,s); j.E2=junta(j.S2,W2,20,20,-s*(e.e2||1)); j.K=junta(j.P1,p.A,30,30,-k); j.K2=junta(j.P2,A2,30,30,k); }
   else { j.S1=p.S; j.P1=p.P; j.E=junta(p.S,p.W,20,20,s); j.K=e.rt?entreP(p.P,p.A,.5):junta(p.P,p.A,30,30,k);
     if(p.W2) j.E2=junta(p.S,p.W2,20,20,s); if(p.A2) j.K2=e.rt2?entreP(p.P,p.A2,.5):junta(p.P,p.A2,30,30,k); }
+  for(const k of ['E','E2','K','K2']) if(p[k]) j[k]=p[k];           // cotovelo ou joelho já dado pela pose
   j.H=p.H||soma2(p.S,u,15.5); j.M=soma2(entreP(p.S,p.P,.5),n,(p.c||0)*1.05); j.T=soma2(j.M,j.n,4);
   return j;
 }
@@ -62,7 +64,8 @@ function cabecaF(j,fv){ const {H,u,n}=j, bx=soma2(j.S,u,3), r=[];
   return r; }
 /* devolve as formas do corpo, do fundo para a frente */
 function corpo(e,p,foco){
-  const j=articula(e,p), r=[], c=p.c||0;
+  const j=articula(e,p), r=[], c=p.c||0, q=e.q?e.q(j,p):{};          // q: aparelho, atrás (t), no meio (m) e na frente (f) do corpo
+  r.push(...q.t||[]);
   if(e.fv){
     r.push(...pernaF(j.P1,j.K,j.A,e.fv===2?[Math.sign(j.u[0])*-3,8]:[-4.5,3]),...pernaF(j.P2,j.K2,j.A2,e.fv===2?[Math.sign(j.u[0])*-3,8]:[4.5,3]));
     r.push(...calcaF(j.P1,j.K),...calcaF(j.P2,j.K2));
@@ -70,7 +73,7 @@ function corpo(e,p,foco){
     const tr=(o,k)=>[cap(soma2(a,o),4.6-k,soma2(b,o),4.6-k),cap(soma2(a,o),4.6-k,soma2(w1,o),4.8-k),cap(soma2(b,o),4.6-k,soma2(w2,o),4.8-k),cap(soma2(w1,o),4.8-k,soma2(j.P1,o),6-k),cap(soma2(w2,o),4.8-k,soma2(j.P2,o),6-k),`M${_p(soma2(a,o))}L${_p(soma2(b,o))}L${_p(soma2(w2,o))}L${_p(soma2(w1,o))}Z`,`M${_p(soma2(w1,o))}L${_p(soma2(w2,o))}L${_p(soma2(j.P2,o))}L${_p(soma2(j.P1,o))}Z`].join('');
     r.push({d:tr([0,0],0),f:COR.camisaS},{d:tr([-.7,-.8],.9),f:COR.camisa},...membro([[j.P1,6.8],[j.P2,6.8]],COR.calca,COR.calcaS));
     r.push(...cabecaF(j,1)); if(foco) r.push(...destaque(e,j,foco));
-    r.push(...bracoF(j.S1,j.E,j.W),...mao(e,j.W,j.E,j),...bracoF(j.S2,j.E2,j.W2),...mao(e,j.W2,j.E2,j)); return r;
+    r.push(...bracoF(j.S1,j.E,j.W),...mao(e,j.W,j.E,j),...bracoF(j.S2,j.E2,j.W2),...mao(e,j.W2,j.E2,j),...q.f||[]); return r;
   }
   if(p.W2) r.push(...bracoF(j.S,j.E2,j.W2,1),...mao(e,j.W2,j.E2,j).map(x=>({...x,f:x.f===COR.pele?COR.longe:COR.longeS})));
   if(p.A2) r.push(...pernaF(j.P,j.K2,j.A2,p.f2,1),...calcaF(j.P,j.K2,1));
@@ -79,8 +82,9 @@ function corpo(e,p,foco){
   r.push(...pernaF(j.P,j.K,j.A,p.f),...calcaF(j.P,j.K));
   r.push(...cabecaF(j)); if(foco) r.push(...destaque(e,j,foco,p));
   if(e.prop==='mochila') r.push(...mochilaF(j.W));
+  r.push(...q.m||[]);
   r.push(...bracoF(j.S,j.E,j.W),...mao(e,j.W,j.E,j)); if(foco) r.push(...destaque(e,j,foco.filter(m=>/ceps_|triceps|biceps|ombros/.test(m)),p,1));
-  return r;
+  r.push(...q.f||[]); return r;
 }
 /* áreas trabalhadas, por cima do corpo */
 function destaque(e,j,nomes,p,soBraco){ const r=[],f=COR.foco, u=j.u,n=j.n,S=j.S,P=j.P, L=Math.hypot(S[0]-P[0],S[1]-P[1]), em=(a,b)=>soma2(soma2(S,u,-L*a),n,b);
@@ -93,7 +97,7 @@ function destaque(e,j,nomes,p,soBraco){ const r=[],f=COR.foco, u=j.u,n=j.n,S=j.S
     else if(m==='costas') d=cap(em(.08,-3.6),2.6,em(.5,-5),2.9);
     else if(m==='lombar') d=cap(em(.62,-4.6),2.3,em(.86,-5),2.4);
     else if(m==='abdomen') d=e.fv?cap(em(.42,0),4,em(.78,0),3.6):p&&p.c?cap(soma2(j.M,n,4),2.8,soma2(entreP(j.M,P,.6),n,4.4),2.6):cap(em(.4,5),2.7,em(.86,4.6),2.6);
-    else if(m==='gluteos') d=circ(soma2(P,n,-4.4),4.4);
+    else if(m==='gluteos') d=e.fv?circ(soma2(j.P1,n,-4.4),4.2)+circ(soma2(j.P2,n,4.4),4.2):circ(soma2(P,n,-4.4),4.4);
     else if(m==='quadriceps'){ const v=lado(P,j.A,j.K,2.6); d=cap(soma2(entreP(j.P1,j.K,.25),v),3.1,soma2(entreP(j.P1,j.K,.85),v),2.2); if(e.fv) d+=cap(entreP(j.P2,j.K2,.25),3.1,entreP(j.P2,j.K2,.85),2.2); }
     else if(m==='posterior'){ const v=lado(P,j.A,j.K,-2.6); d=cap(soma2(entreP(P,j.K,.3),v),2.8,soma2(entreP(P,j.K,.88),v),2); }
     else if(m==='panturrilha'){ const a=e.alvo2?j.A2:j.A,k=e.alvo2?j.K2:j.K,v=uni(dif(entreP(P,a,.5),k)); d=cap(soma2(entreP(k,a,.18),v,1.6),2.5,soma2(entreP(k,a,.6),v,1.2),1.6); }
